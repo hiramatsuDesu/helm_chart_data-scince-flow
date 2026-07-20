@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nifi-service
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: nifi
+spec:
+  ports:
+    - port: {{ .Values.service.nifi_port }}
+      targetPort: {{ .Values.service.nifi_targetPort }}
+      nodePort: {{ .Values.service.node_port }}
+      name: https
+  selector:
+    app: nifi
+  type: {{ .Values.service.nifi_type }}

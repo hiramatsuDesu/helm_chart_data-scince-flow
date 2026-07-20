@@ -1,0 +1,33 @@
+# 1. Servicio Interno (Headless)
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka-official-headless
+  labels:
+    app: kafka-official
+spec:
+  clusterIP: None
+  ports:
+    - port: 9092
+      name: client-internal
+    - port: 9093
+      name: controller
+  selector:
+    app: kafka-official
+---
+# 2. Servicio Externo (Para conectar tus apps locales)
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka-official-external-service
+  labels:
+    app: kafka-official
+spec:
+  ports:
+    - port: 9094
+      targetPort: 9094
+      nodePort: 30092
+      name: client-external
+  selector:
+    app: kafka-official
+  type: NodePort

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: kafka-python-producer
+  labels:
+    app: python-producer
+spec:
+  containers:
+    - name: producer
+      image: hiramatsudesu/kafka-python-producer:v1
+      imagePullPolicy: Always
+  restartPolicy: OnFailure

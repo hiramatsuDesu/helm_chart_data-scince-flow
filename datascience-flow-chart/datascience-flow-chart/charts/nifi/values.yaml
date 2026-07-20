@@ -1,0 +1,9 @@
+secret:
+  nifi_user: YWRtaW4=
+  nifi_password: TXlQYXNzd29yZFNlZ3VybzEyMw==
+
+service:
+  nifi_port: 8443
+  nifi_targetPort: 8443
+  nifi_type: NodePort
+  node_port: 30443

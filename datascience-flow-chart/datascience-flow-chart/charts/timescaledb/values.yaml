@@ -1,0 +1,10 @@
+secret:
+  bbdd: ZGF0YS1zY2llbmNl
+  pass: bXlwYXNzd29yZA==
+  user: cG9zdGdyZXM=
+
+service:
+  port: 5432
+  targetPort: 5432
+  protocol: TCP
+  type: NodePort

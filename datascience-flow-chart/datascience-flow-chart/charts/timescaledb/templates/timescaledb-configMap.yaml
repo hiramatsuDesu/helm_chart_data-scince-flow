@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: timescaledb-initdb
+
+data:
+  init.sql: |
+    CREATE EXTENSION IF NOT EXISTS timescaledb;
+
+    CREATE TABLE IF NOT EXISTS data (
+      id BIGSERIAL PRIMARY KEY,
+      uuid UUID NOT NULL,
+      received_at TIMESTAMPTZ NOT NULL
+    );
+
+    SELECT create_hypertable(
+      'data',
+      'received_at',
+      if_not_exists => TRUE
+    );
